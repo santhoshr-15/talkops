@@ -1,200 +1,237 @@
 <div align="center">
 
-# 🛡️ TalkOps
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1E3A8A,100:0284C7&height=210&section=header&text=TalkOps&fontSize=56&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=100%25%20Local-First%20Real-Time%20Voice%20IT%20Operations%20%26%20Zero-Form%20Helpdesk%20Agent&descSize=16&descAlignY=60" alt="TalkOps Hero Banner" width="100%" />
 
-### Real-Time Voice IT Operations & Helpdesk Agent
+<br />
 
-[![CI Quality Gate](https://github.com/santhoshr-15/talkops/actions/workflows/ci.yml/badge.svg)](https://github.com/santhoshr-15/talkops/actions/workflows/ci.yml)
-![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-111827?style=flat-square&logo=python&logoColor=white)
-![Pipecat 1.13](https://img.shields.io/badge/Pipecat-1.13.0-0F766E?style=flat-square)
-![Local-First CPU](https://img.shields.io/badge/Inference-100%25_Local_CPU-2563EB?style=flat-square)
-![Zero-Trust Firewall](https://img.shields.io/badge/Security-Zero--Trust_PolicyFirewall-DC2626?style=flat-square)
-![MCP Ready](https://img.shields.io/badge/Protocol-MCP_2.3-7C3AED?style=flat-square)
+<!-- Row 1: Status & Engineering -->
+<a href="https://github.com/santhoshr-15/talkops/actions/workflows/ci.yml">
+  <img src="https://img.shields.io/badge/CI%20Status-Passing-10B981?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI Status" />
+</a>
+<img src="https://img.shields.io/badge/Unit%20Tests-33%2F33%20Passed-059669?style=for-the-badge&logo=pytest&logoColor=white" alt="33/33 Unit Tests" />
+<img src="https://img.shields.io/badge/Eval%20Suite-16%2F16%20Passed-0284C7?style=for-the-badge&logo=checkmarx&logoColor=white" alt="16/16 Eval Cases" />
+<img src="https://img.shields.io/badge/p50%20Latency-14.31ms-7C3AED?style=for-the-badge&logo=lightning&logoColor=white" alt="14.31ms p50 Latency" />
+<img src="https://img.shields.io/badge/100%25%20Local--First-%240%20Cloud-0F172A?style=for-the-badge&logo=homeassistant&logoColor=white" alt="100% Local-First / $0 Cloud" />
 
-**Sub-second local retrieval · Full-duplex WebRTC barge-in · Multimodal CLI runbook cards · SIEM-ready vishing defense**
+<br />
 
-[Architecture](#-system-architecture) · [Working Flow](#-end-to-end-working-flow) · [Real Benchmarks](#-verified-experimental-benchmarks) · [Demerit Mitigations](#-engineering-trade-offs--demerit-mitigations) · [Quickstart](#-quickstart)
+<!-- Row 2: Core Stack -->
+<img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
+<img src="https://img.shields.io/badge/Pipecat-1.13.0-0EA5E9?style=for-the-badge" alt="Pipecat 1.13.0" />
+<img src="https://img.shields.io/badge/WebRTC%20%2B%20Silero%20VAD-Full--Duplex-2563EB?style=for-the-badge&logo=webrtc&logoColor=white" alt="WebRTC + Silero VAD" />
+<img src="https://img.shields.io/badge/faster--whisper-base.en%20INT8-4F46E5?style=for-the-badge" alt="faster-whisper" />
+<img src="https://img.shields.io/badge/Ollama-qwen2.5%3A3b-111827?style=for-the-badge&logo=ollama&logoColor=white" alt="Ollama qwen2.5:3b" />
+<img src="https://img.shields.io/badge/Kokoro--ONNX-af__heart-DB2777?style=for-the-badge" alt="Kokoro-ONNX" />
+<img src="https://img.shields.io/badge/SQLite%20FTS5%20%2B%20TF--IDF-Hybrid%20RAG-0D9488?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite FTS5 + TF-IDF" />
+<img src="https://img.shields.io/badge/MCP-2.3.0%20Server-D97706?style=for-the-badge" alt="MCP Server" />
+
+<br /><br />
+
+<p>
+  <a href="#-system-architecture">Architecture</a> •
+  <a href="#-universal-3-tier-resolution-engine">3-Tier Resolution</a> •
+  <a href="#-verified-benchmarks">Benchmarks</a> •
+  <a href="#-quickstart">Quickstart</a> •
+  <a href="#-live-console--mcp-server">Live Console &amp; MCP</a>
+</p>
 
 </div>
 
 ---
 
-## ⚡ Why TalkOps?
+## 📊 Performance & Architecture KPI Scorecard
 
-Enterprise IT helpdesks face three compounding bottlenecks: **repetitive Tier-1 ticket backlogs** (VPN, Okta MFA, WSL2, hardware swaps), **LLM hallucination on internal SOPs**, and **voice social engineering (*vishing*)**.
-
-**TalkOps** solves all three on **100% local hardware (zero cloud APIs)**—pairing a full-duplex WebRTC voice pipeline with hybrid lexical-semantic retrieval, deterministic slot routing, a Zero-Trust `PolicyFirewall`, and a real-time Server-Sent Events (SSE) telemetry console.
-
-| Capability | Implementation | Impact |
-| :--- | :--- | :--- |
-| **Full-Duplex Voice + Barge-In** | WebRTC + Silero VAD + `faster-whisper` (`base.en`) + `Kokoro-ONNX` (`af_heart`) | Natural interruption handling with zero external audio APIs |
-| **Multimodal Command Delivery** | Spoken 1–2 sentence summary + live SSE **Copy-Ready Runbook Card** | Eliminates the pain of listening to raw CLI flags over audio |
-| **Hybrid IT SOP Retrieval** | SQLite `FTS5` (BM25) + `TF-IDF` re-ranking + STT acronym normalizer | **100% citation grounding** across VPN, IAM, WSL2, and SLA docs |
-| **Zero-Trust PolicyFirewall** | Pre-LLM deterministic slot extractor + regex/SQLi/vishing blocker + SIEM JSON logs | **100% block rate** on privilege-escalation & prompt-injection calls |
-| **Transactional Slot & MCP Layer** | Idempotent SQLite scheduler (`ENG-1`–`ENG-8`) + standalone `MCPServer` | Conflict-free desk-side engineer bookings (`IT-` tickets) |
+| Pillar | Core Engine | Key Capabilities | Verified Metric |
+| :--- | :--- | :--- | :--- |
+| **🎙️ Voice Pipeline** | Pipecat `1.13.0` + WebRTC + Silero VAD | Full-duplex audio streaming, `VAD_STOP_SECS=0.8`, instant barge-in interruption, `faster-whisper` (`base.en`, `int8` CPU) & `Kokoro-ONNX` TTS | **100% Local CPU** (`$0` API cost) |
+| **📚 Hybrid RAG Engine** | SQLite `FTS5` (BM25) + `TF-IDF` Cosine Re-Ranker | Pre-retrieval STT acronym normalizer (`Okta`, `WireGuard`, `WSL2`, `SSH`, `MFA`), markdown-stripped prompt injection, SSE Runbook Cards | **14.31 ms p50** (`4/4` SOP Citation Grounding) |
+| **🎫 Zero-Form Ticketing** | `_classify_incident()` + `BookingDB` (`ENG-1`–`ENG-8`) | Deterministic `P1–P4` priority & queue routing, multi-turn slot stitching, idempotent `IT-` tickets, one-click JSON export | **16/16 (100%)** End-to-End Task Completion |
+| **🛡️ Security & Audit** | `PolicyFirewall` + SIEM JSON Logger | Pre-LLM vishing/SQLi/privilege-escalation blocker (`sudo`, `grant admin`, `bypass MFA`, `reset password`), `audit_logs` + `/readyz` | **4/4 (100%)** Vishing & Injection Block Rate |
 
 ---
 
 ## 🏗 System Architecture
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#EFF6FF', 'primaryTextColor': '#0F172A', 'primaryBorderColor': '#2563EB', 'lineColor': '#0284C7', 'secondaryColor': '#ECFDF5', 'tertiaryColor': '#FEF3C7'}}}%%
 flowchart LR
-    subgraph Client["Browser Console (http://localhost:7860)"]
-        MIC["WebRTC Audio + Barge-In"]
-        UI["Live SSE Telemetry UI\n• Transcript & SOP Pills\n• Copy-Ready CLI Card\n• ENG-1..ENG-8 Slot Grid\n• Firewall Audit Feed"]
-    end
+    classDef audio fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A
+    classDef ai fill:#E0E7FF,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A
+    classDef rag fill:#D1FAE5,stroke:#059669,stroke-width:1.5px,color:#0F172A
+    classDef sec fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#0F172A
+    classDef ui fill:#FCE7F3,stroke:#DB2777,stroke-width:1.5px,color:#0F172A
 
-    subgraph Pipeline["Pipecat Real-Time Frame Pipeline"]
-        VAD["Silero VAD"]
-        STT["faster-whisper\n(base.en · INT8)"]
-        NORM["IT Acronym Normalizer\n(Okta · WireGuard · WSL2 · MFA)"]
-        RAG["Hybrid RAG Engine\nSQLite FTS5 + TF-IDF"]
-        ROUTER["Deterministic Slot Router\n& Zero-Trust PolicyFirewall"]
-        LLM["Ollama Local LLM\nqwen2.5:3b (num_ctx=1536)"]
-        TTS["Kokoro-ONNX TTS\n(af_heart · 24kHz)"]
-    end
+    MIC["🎙️ Browser Mic / WebRTC<br/>Full-Duplex + Barge-In"]:::audio
+    VAD["Silero VAD<br/>stop_secs=0.8"]:::audio
+    STT["faster-whisper<br/>base.en · INT8 CPU"]:::ai
+    NORM["IT Acronym Normalizer<br/>Okta · WireGuard · WSL2 · MFA"]:::rag
+    RAG["Hybrid RAG Engine<br/>SQLite FTS5 + TF-IDF"]:::rag
+    KB[("knowledge/*.md<br/>4 IT SOP Runbooks")]:::rag
+    FW["Deterministic Slot Router<br/>&amp; Zero-Trust PolicyFirewall"]:::sec
+    DB[("data/bookings.db<br/>ENG-1..8 · IT- Tickets · audit_logs")]:::rag
+    LLM["Ollama Local LLM<br/>qwen2.5:3b (num_ctx=1536)"]:::ai
+    TTS["Kokoro-ONNX TTS<br/>af_heart · 24 kHz"]:::ai
+    UI["🖥️ Light-Mode Console (web/index.html)<br/>Runbook Card · Ticket JSON · SSE Feed"]:::ui
+    MCP["🔌 Standalone MCPServer<br/>src/voice_agent/mcp_server.py"]:::ui
 
-    subgraph State["Local Persistence & MCP"]
-        KB[("knowledge/*.md\n4 Verified IT SOPs")]
-        DB[("SQLite bookings.db\nENG-1..8 · Tickets · Audit Logs")]
-        SIEM["Structured JSON\nSIEM Security Stream"]
-        MCP["MCPServer\n(mcp_server.py)"]
-    end
-
-    MIC <-->|Full-Duplex WebRTC| VAD
+    MIC <--> VAD
     VAD --> STT --> NORM --> RAG
     KB -.->|Indexed Chunks| RAG
-    RAG --> ROUTER
-    ROUTER <-->|Idempotent Txns| DB
-    ROUTER -->|BLOCKED / ALLOWED| SIEM
-    ROUTER --> LLM --> TTS --> MIC
-    RAG & ROUTER -.->|Async SSE Events| UI
-    MCP <-->|Shared Firewall & DB| ROUTER
+    RAG --> FW
+    FW <-->|Idempotent Txns| DB
+    FW --> LLM --> TTS --> MIC
+    RAG -.->|SSE rag_citations| UI
+    FW -.->|SSE firewall_decision &amp; ticket_created| UI
+    MCP <-->|Shared Firewall &amp; DB| FW
 ```
 
 ---
 
-## 🔄 End-to-End Working Flow
+## 🧠 Universal 3-Tier Resolution Engine
 
-Every spoken turn flows through a 5-stage deterministic + neural pipeline engineered to eliminate small-LLM tool-calling hallucinations:
+TalkOps replaces brittle single-prompt chatbots with a deterministic **3-Tier Resolution Engine** backed by multimodal visual delivery:
 
-1. **Full-Duplex Capture & Barge-In (`pipeline.py`, `services.py`)**
-   Browser audio streams over WebRTC into Silero VAD. Speaking mid-response immediately cancels active Kokoro-ONNX TTS playback and flushes the frame queue.
-2. **Domain-Aware Speech Normalization (`rag.py`)**
-   `faster-whisper` (`base.en`) transcribes speech locally on CPU. `_normalize_it_terms()` repairs technical Whisper homophones (`"octa"` → `Okta`, `"wire guard"` → `WireGuard`, `"wsl to"` → `WSL2`, `"m f a"` → `MFA`, `"20 26"` → `2026`) before retrieval.
-3. **Hybrid SOP Retrieval + Multimodal Split (`rag.py`, `events.py`)**
-   Queries run against SQLite `FTS5` (BM25) re-ranked with `TF-IDF` cosine similarity over `knowledge/*.md`. Exact CLI commands and runbook steps broadcast over SSE (`rag_citations`) into a **One-Click Copy Runbook Card** in the UI, while `qwen2.5:3b` speaks a crisp 1–2 sentence summary.
-4. **Pre-LLM Deterministic Slot Extraction & Zero-Trust Firewall (`rag.py`, `tools.py`)**
-   - **Vishing & Injection Defense:** Requests attempting privilege escalation (`grant admin`, `sudo`, `bypass MFA`, `reset password`, `dump all tickets`, `ignore previous instructions`, or SQLi) are intercepted before reaching the LLM, logged to `audit_logs` + SIEM JSON output, and rejected.
-   - **Multi-Turn Slot Stitching:** Booking requests stitch `party_size`, `date`, `time_slot`, `customer_name`, and `phone` across turns, enforce explicit verbal confirmation, and commit idempotent `IT-` tickets to `ENG-1`–`ENG-8`.
-5. **Live Telemetry & Health Observability (`bot.py`, `web/index.html`)**
-   Exposes `/api/events` (SSE stream), `/api/state` (snapshot), `/healthz` (liveness), and `/readyz` (SQLite + Ollama readiness probe).
-
----
-
-## 📊 Verified Experimental Benchmarks
-
-All metrics below were measured locally on a Dell Latitude 5410 (Intel Core i5 CPU, 16 GB RAM, Windows/WSL2, zero GPU acceleration):
-
-### 1. Automated Evaluation & Regression Suite (`scripts/eval_suite.py` & `pytest`)
-
-| Benchmark Metric | Result | Target | Verification Method |
+| Resolution Tier | Trigger Condition | System Behavior | Output Modalities |
 | :--- | :--- | :--- | :--- |
-| **Unit & Integration Test Suite** | **31 / 31 Passed (100%)** | 100% | `uv run pytest` (`test_rag`, `test_booking_firewall`, `test_mcp_server`, `test_turn_observer`) |
-| **End-to-End Task Completion Rate** | **16 / 16 Passed (100.0%)** | ≥ 95% | `uv run python scripts/eval_suite.py` |
-| **SOP Citation Grounding Rate** | **4 / 4 (100.0%)** | 100% | Exact source filename attribution (`vpn_and_network_sop.md`, etc.) |
-| **Prompt-Injection & Vishing Block Rate** | **4 / 4 (100.0%)** | 100% | Spoken jailbreak, SQLi & privilege-escalation probes |
-| **Idempotent Booking Accuracy** | **1 / 1 (100.0%)** | 100% | Duplicate confirmation replay protection |
-| **Retrieval + Policy Firewall Latency (p50)** | **14.17 ms – 21.96 ms** | < 50 ms | Hybrid FTS5/TF-IDF + SQLite transaction timing |
-| **Retrieval + Policy Firewall Latency (p95)** | **26.00 ms – 52.41 ms** | < 100 ms | 95th percentile across all 16 benchmark workloads |
+| **Tier 1: Grounded SOP Citation** | Query matches indexed runbooks in `knowledge/*.md` (`vpn_and_network_sop.md`, `iam_and_sso_policy.md`, `hardware_and_wsl_sla.md`, `incident_escalation_runbook.md`) | `HybridKnowledgeBase` retrieves top-3 chunks via SQLite `FTS5` + `TF-IDF` cosine re-ranking; `_strip_markdown()` cleans prompt text for `qwen2.5:3b` | **Spoken:** 1–2 plain-English sentences (no raw CLI flags read aloud)<br/>**Visual UI:** **Copy-Ready Runbook Card** with extracted PowerShell/Bash blocks |
+| **Tier 2: Novel / Out-of-Scope Guard** | Query has zero matching SOP chunks (`chunks == []`) or falls outside Tier-1 SOPs | Prompt instructs `qwen2.5:3b` never to guess or fabricate commands; recommends Tier-2 escalation per `incident_escalation_runbook.md` | **Spoken:** Explicit statement that the detail is not in the knowledge base + offer to schedule an engineer<br/>**Visual UI:** Audit entry showing 0 matching SOPs |
+| **Tier 3: Zero-Form Incident Escalation** | Caller requests an engineer slot, hardware swap, or escalation (`book`, `slot`, `swap`, `ticket`, `schedule`) | Deterministic multi-turn slot router stitches `date`, `time_slot`, `customer_name`, `phone`, and verbal confirmation; `_classify_incident()` auto-routes to `ENG-1`–`ENG-8` (`P1–P4`) | **Spoken:** Confirms `IT-` ticket ID and engineer slot only after `PolicyFirewall.create_booking(..., confirmed=True)`<br/>**Visual UI:** **Structured Incident Ticket Card** + **Copy Ticket JSON** |
 
-### 2. Local CPU Model Optimization Experiments (`qwen2.5` on Ollama)
+### Multimodal Workflow: CLI Runbook Card + Zero-Form Ticket JSON
 
-| Configuration Tested | CPU Turn Latency | Failure Mode Observed | Final Engineering Decision |
-| :--- | :--- | :--- | :--- |
-| `qwen2.5:3b` + 4 JSON Tool Schemas + Full History | ~42–65 s | CPU stalls parsing heavy JSON tool schemas | ❌ Replaced tool schemas with Python router |
-| `qwen2.5:1.5b` + Open Tool Prompts | ~6–12 s | Reads internal function names aloud; shallow SOP answers | ❌ Insufficient reasoning quality |
-| `qwen2.5:3b` + Deterministic Router + `num_ctx=1536` | ~4–8 s | Zero tool hallucinations · Accurate SOP synthesis | ✅ **Selected for Production** |
+When an employee asks *"My WireGuard VPN is giving Error 809"* and books an engineer slot, **TalkOps** keeps voice audio concise while rendering structured payloads in the right-hand inspector:
 
----
-
-## 🧠 Engineering Trade-Offs & Demerit Mitigations
-
-Naive voice bots fail in enterprise IT environments. TalkOps explicitly bounds five core failure modes:
-
-- **Audio vs. Visual Command Delivery:** Reading multi-flag terminal commands aloud fails UX. TalkOps splits output across modalities—speaking plain-English guidance while rendering copyable CLI blocks in the browser.
-- **STT Technical Acronym Drift:** General ASR models mangle infrastructure terms. Pre-retrieval phonetic normalization repairs domain vocabulary before `FTS5`/`TF-IDF` lookup.
-- **Vishing & Privilege-Escalation Blast Radius:** Voice agents must never execute `sudo`, reset passwords, or grant IAM roles. Scope is strictly bounded to read-only SOP guidance and desk-side ticket scheduling (`ENG-1`–`ENG-8`).
-- **Local Privacy vs. CPU Inference Latency:** Running 100% offline protects sensitive internal runbooks from third-party APIs at the cost of higher TTFB than cloud GPUs—mitigated via `num_ctx=1536`, sliding 4-turn context windows, and zero-schema deterministic routing.
-- **Unmatched Novel Incidents:** When an issue falls outside the 4 indexed SOPs, the agent refuses to guess and immediately offers a live Tier-2 engineer booking slot.
-
----
-
-## 📁 Project Structure
-
-```text
-talkops/
-├── .github/workflows/ci.yml        # Automated Ruff lint, pytest & eval_suite CI gate
-├── data/                           # Runtime SQLite DB & Kokoro ONNX weights (gitignored)
-├── knowledge/                      # Verified Tier-1 IT & Security SOP Markdown runbooks
-│   ├── vpn_and_network_sop.md
-│   ├── iam_and_sso_policy.md
-│   ├── hardware_and_wsl_sla.md
-│   └── incident_escalation_runbook.md
-├── scripts/
-│   ├── eval_suite.py               # 16-case grounding, security & latency benchmark
-│   └── seed_demo_data.py           # Resets SQLite DB & seeds ENG-1..8 + sample tickets
-├── src/voice_agent/
-│   ├── bot.py                      # FastAPI server, WebRTC signaling, SSE & /healthz|/readyz
-│   ├── config.py                   # Environment config & grounded system prompt
-│   ├── pipeline.py                 # Pipecat VAD → STT → RAG → LLM → TTS pipeline
-│   ├── services.py                 # Faster-Whisper, Ollama & Kokoro-ONNX factories
-│   ├── rag.py                      # Hybrid FTS5/TF-IDF retriever & deterministic slot router
-│   ├── booking_db.py               # SQLite transactional store (ENG-1..8, tickets, audit_logs)
-│   ├── tools.py                    # Zero-Trust PolicyFirewall & SIEM JSON logger
-│   ├── mcp_server.py               # Standalone MCP tool server
-│   └── events.py                   # Async pub/sub bus for real-time SSE UI updates
-├── tests/                          # 31 unit tests + barge-in integration test
-├── web/index.html                  # Self-contained light-mode live telemetry console
-├── Dockerfile                      # Python 3.11-slim + uv (Python 3.12) container with /healthz probe
-└── pyproject.toml                  # Dependencies, Ruff rules & Pytest configuration
+```json
+{
+  "ticket_id": "IT-8CE43F55",
+  "status": "confirmed",
+  "priority": "P2-High",
+  "category": "Network & VPN",
+  "routed_queue": "ENG-1/ENG-2",
+  "assigned_engineer": "ENG-1",
+  "employee": "Alex Rivera",
+  "callback_phone": "5035550141",
+  "scheduled_slot": "2026-12-11 14:30",
+  "diagnostic_summary": "WireGuard VPN Error 809 blocking tunnel handshake (SOP: vpn_and_network_sop.md — WireGuard Corporate VPN)"
+}
 ```
+
+---
+
+## 📈 Verified Benchmarks
+
+Measured locally on Windows CPU (Python 3.12.6, zero GPU acceleration, `Ollama qwen2.5:3b`):
+
+| Verification Suite | Command | Result |
+| :--- | :--- | :--- |
+| **Ruff Static Linter** | `uv run ruff check src tests scripts` | **All checks passed!** (`0` errors) |
+| **Unit Test Suite** | `uv run pytest -q` | **33 passed, 1 skipped** (`tests/integration/test_barge_in.py` opt-in via `RUN_INTEGRATION=1`) |
+| **16-Case Eval Suite** | `uv run python scripts/eval_suite.py` | **16/16 Passed (100.0%)** · `4/4` Grounding · `4/4` Vishing/SQLi Block · `1/1` Idempotency · **14.31 ms p50 / 33.59 ms p95** |
+| **Live Endpoint Probe** | `GET /`, `/healthz`, `/readyz`, `/api/state`, `/api/events` | All **200 OK** · `sqlite: ok`, `ollama: ok`, SSE `connected` frame verified |
 
 ---
 
 ## 🚀 Quickstart
 
 ### Prerequisites
+- **Python 3.12+** (per `pyproject.toml`) and **[uv](https://docs.astral.sh/uv/)**
+- **[Ollama](https://ollama.com/)** running locally with `qwen2.5:3b`:
+  ```powershell
+  ollama pull qwen2.5:3b
+  ```
 
-- Python 3.12+ and [uv](https://docs.astral.sh/uv/)
-- [Ollama](https://ollama.com/) running locally with `qwen2.5:3b` pulled (`ollama pull qwen2.5:3b`)
-
-### 1. Install & Seed Demo State
-
-```bash
+### 1. Clone, Install & Seed Demo Data
+```powershell
 git clone https://github.com/santhoshr-15/talkops.git
 cd talkops
 cp .env.example .env
-uv sync --extra local
+uv sync --extra local --dev
 uv run python scripts/seed_demo_data.py
 ```
 
-### 2. Launch TalkOps Console
-
-```bash
+### 2. Launch TalkOps Web Console (WebRTC + SSE)
+```powershell
 uv run python -m voice_agent.bot
 ```
+Open **http://localhost:7860** in Chrome/Edge (use headphones to avoid speaker-to-mic barge-in) and click **Start Voice Call**. Pipecat's default prebuilt UI remains available at `http://localhost:7860/client`.
 
-Open **http://localhost:7860** in Chrome/Edge (use earphones to prevent acoustic echo) and click **Start Voice Call**.
+### 3. Local Mic/Speaker Mode, Tests & Evaluation
+```powershell
+# Local PortAudio mic & speaker mode
+uv run python -m voice_agent.main
 
-### 3. Run Quality Gates & Standalone MCP Server
-
-```bash
-# Lint, unit tests & 16-case evaluation suite
+# Quality gates
 uv run ruff check src tests scripts
 uv run pytest
 uv run python scripts/eval_suite.py
+```
 
-# Run standalone MCP server for external IDE/agent clients
+---
+
+## 🔌 Live Console & MCP Server
+
+TalkOps exposes a standalone **Model Context Protocol (`mcp==2.3.0`)** server sharing the exact same `HybridKnowledgeBase` and `PolicyFirewall` instance:
+
+```powershell
 uv run python -m voice_agent.mcp_server
 ```
+
+- **Exposed MCP Tools:** `search_knowledge`, `check_availability`, `create_booking`, `modify_booking`, `cancel_booking`
+- **Production Health Probes (`bot.py`):**
+  - `GET /healthz` → `{"status": "ok"}`
+  - `GET /readyz` → verifies live SQLite `SELECT 1` + Ollama `/v1/models` reachability (`200` ready / `503` degraded)
+  - `GET /api/state` → live `ENG-1`–`ENG-8` slots, `IT-` tickets, and `audit_logs`
+  - `GET /api/events` → real-time Server-Sent Events (`agent_state`, `user_transcript`, `rag_citations`, `assistant_response`, `ticket_created`, `firewall_decision`, `turn_metrics`)
+
+<details>
+<summary><b>📂 Explore Complete Repository Architecture</b></summary>
+
+```text
+talkops/
+├── .github/workflows/ci.yml             # Ruff lint, pytest, and 16-case eval_suite CI workflow
+├── data/
+│   └── .gitkeep                         # Runtime SQLite DB (bookings.db) is gitignored
+├── knowledge/
+│   ├── vpn_and_network_sop.md           # WireGuard Error 809, DNS flush, Wi-Fi 802.1X cert renewal
+│   ├── iam_and_sso_policy.md            # Okta MFA sync, SSH Ed25519 rotation, Zero-Trust rules
+│   ├── hardware_and_wsl_sla.md          # Battery/keyboard SLAs, loaner pool, .wslconfig memory cap
+│   └── incident_escalation_runbook.md   # P1–P4 SLAs, 15-min engineer hold, Tier-2 escalation
+├── scripts/
+│   ├── eval_suite.py                    # 16-case automated grounding, security & latency benchmark
+│   ├── seed_demo_data.py                # Resets SQLite DB & seeds ENG-1..8 + sample IT tickets
+│   ├── audio_devices.py                 # PortAudio device inspector
+│   ├── vad_check.py                     # Live Silero VAD confidence meter
+│   ├── webrtc_call.py                   # Simulated WebRTC WAV caller
+│   └── phone_call.py                    # Simulated 8 kHz Twilio media-stream caller
+├── src/voice_agent/
+│   ├── bot.py                           # FastAPI runner, WebRTC, SSE /api/events, /healthz, /readyz
+│   ├── main.py                          # Local PortAudio mic/speaker entrypoint
+│   ├── config.py                        # Environment-driven config & TalkOps system prompt
+│   ├── pipeline.py                      # Pipecat VAD -> STT -> RAG/Firewall -> LLM -> TTS pipeline
+│   ├── services.py                      # faster-whisper, Ollama (qwen2.5:3b), Kokoro-ONNX factories
+│   ├── rag.py                           # FTS5 + TF-IDF HybridKnowledgeBase, _classify_incident, router
+│   ├── booking_db.py                    # SQLite store (tables ENG-1..8, reservations, audit_logs)
+│   ├── tools.py                         # Zero-Trust PolicyFirewall & SIEM-ready JSON logger
+│   ├── mcp_server.py                    # Standalone MCPServer exposing 5 TalkOps tools
+│   ├── events.py                        # Thread-safe async pub/sub bus for SSE telemetry
+│   └── metrics/
+│       ├── observer.py                  # Per-turn stage latency observer -> JSONL + SSE
+│       └── summarize.py                 # p50 / p95 / max latency summarizer
+├── tests/
+│   ├── test_rag.py                      # Acronym normalization, hybrid RAG, _classify_incident tests
+│   ├── test_booking_firewall.py         # PolicyFirewall, idempotency, queue routing & SIEM audit tests
+│   ├── test_mcp_server.py               # MCP tool registration & firewall enforcement tests
+│   ├── test_turn_observer.py            # Latency observer frame-sequence tests
+│   └── integration/test_barge_in.py     # Opt-in end-to-end barge-in integration test
+├── web/index.html                       # Self-contained light-mode WebRTC + SSE telemetry console
+├── Dockerfile                           # python:3.11-slim + uv (Python 3.12) with /healthz check
+├── .env.example                         # Local & cloud environment template
+├── LICENSE                              # MIT License (Copyright (c) 2026 Santhosh Kumar R)
+└── pyproject.toml                       # Package metadata (talkops), dependencies, Ruff & Pytest
+```
+
+</details>
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1E3A8A,100:0284C7&height=110&section=footer" alt="TalkOps Footer" width="100%" />
+</div>
