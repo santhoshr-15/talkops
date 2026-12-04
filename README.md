@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1E3A8A,100:0284C7&height=210&section=header&text=TalkOps&fontSize=56&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=100%25%20Local-First%20Real-Time%20Voice%20IT%20Operations%20%26%20Zero-Form%20Helpdesk%20Agent&descSize=16&descAlignY=60" alt="TalkOps Hero Banner" width="100%" />
+<img src="./assets/hero-banner.svg" alt="TalkOps Hero Banner" width="100%" />
 
 <br />
 
@@ -233,5 +233,5 @@ talkops/
 </details>
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1E3A8A,100:0284C7&height=110&section=footer" alt="TalkOps Footer" width="100%" />
+  <img src="./assets/footer-wave.svg" alt="TalkOps Footer" width="100%" />
 </div>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-label="TalkOps — 100% Local-First Real-Time Voice IT Operations &amp; Zero-Form Helpdesk Agent">
+  <defs>
+    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="52%" stop-color="#1E3A8A" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.35" />
+    </linearGradient>
+    <pattern id="circuitGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#38BDF8" stroke-opacity="0.08" stroke-width="1" />
+      <circle cx="0" cy="0" r="1.5" fill="#7DD3FC" fill-opacity="0.16" />
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="240" rx="16" fill="url(#heroGrad)" />
+  <rect width="1200" height="240" rx="16" fill="url(#circuitGrid)" />
+
+  <!-- Subtle Geometric Circuit Accents -->
+  <path d="M 40 44 H 170 L 195 69 H 260" fill="none" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1.5" />
+  <circle cx="260" cy="69" r="3" fill="#38BDF8" fill-opacity="0.45" />
+  <path d="M 1160 196 H 1030 L 1005 171 H 940" fill="none" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1.5" />
+  <circle cx="940" cy="171" r="3" fill="#38BDF8" fill-opacity="0.45" />
+
+  <!-- Left Animated Acoustic Waveform -->
+  <g filter="url(#glow)" fill="url(#waveGrad)">
+    <rect x="88" y="106" width="8" height="28" rx="4">
+      <animate attributeName="height" values="28;58;28" dur="1.6s" repeatCount="indefinite" />
+      <animate attributeName="y" values="106;91;106" dur="1.6s" repeatCount="indefinite" />
+    </rect>
+    <rect x="106" y="88" width="8" height="64" rx="4">
+      <animate attributeName="height" values="64;30;64" dur="1.3s" repeatCount="indefinite" />
+      <animate attributeName="y" values="88;105;88" dur="1.3s" repeatCount="indefinite" />
+    </rect>
+    <rect x="124" y="74" width="8" height="92" rx="4">
+      <animate attributeName="height" values="92;48;92" dur="1.8s" repeatCount="indefinite" />
+      <animate attributeName="y" values="74;96;74" dur="1.8s" repeatCount="indefinite" />
+    </rect>
+    <rect x="142" y="92" width="8" height="56" rx="4">
+      <animate attributeName="height" values="56;84;56" dur="1.4s" repeatCount="indefinite" />
+      <animate attributeName="y" values="92;78;92" dur="1.4s" repeatCount="indefinite" />
+    </rect>
+    <rect x="160" y="102" width="8" height="36" rx="4">
+      <animate attributeName="height" values="36;66;36" dur="1.7s" repeatCount="indefinite" />
+      <animate attributeName="y" values="102;87;102" dur="1.7s" repeatCount="indefinite" />
+    </rect>
+  </g>
+
+  <!-- Right Animated Acoustic Waveform -->
+  <g filter="url(#glow)" fill="url(#waveGrad)">
+    <rect x="1032" y="102" width="8" height="36" rx="4">
+      <animate attributeName="height" values="36;66;36" dur="1.7s" repeatCount="indefinite" />
+      <animate attributeName="y" values="102;87;102" dur="1.7s" repeatCount="indefinite" />
+    </rect>
+    <rect x="1050" y="92" width="8" height="56" rx="4">
+      <animate attributeName="height" values="56;84;56" dur="1.4s" repeatCount="indefinite" />
+      <animate attributeName="y" values="92;78;92" dur="1.4s" repeatCount="indefinite" />
+    </rect>
+    <rect x="1068" y="74" width="8" height="92" rx="4">
+      <animate attributeName="height" values="92;48;92" dur="1.8s" repeatCount="indefinite" />
+      <animate attributeName="y" values="74;96;74" dur="1.8s" repeatCount="indefinite" />
+    </rect>
+    <rect x="1086" y="88" width="8" height="64" rx="4">
+      <animate attributeName="height" values="64;30;64" dur="1.3s" repeatCount="indefinite" />
+      <animate attributeName="y" values="88;105;88" dur="1.3s" repeatCount="indefinite" />
+    </rect>
+    <rect x="1104" y="106" width="8" height="28" rx="4">
+      <animate attributeName="height" values="28;58;28" dur="1.6s" repeatCount="indefinite" />
+      <animate attributeName="y" values="106;91;106" dur="1.6s" repeatCount="indefinite" />
+    </rect>
+  </g>
+
+  <!-- Typography -->
+  <text x="600" y="108" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-0.02em">
+    TalkOps
+  </text>
+  <text x="600" y="152" text-anchor="middle" fill="#BAE6FD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" letter-spacing="0.01em">
+    100% Local-First Real-Time Voice IT Operations &amp; Zero-Form Helpdesk Agent
+  </text>
+</svg>
